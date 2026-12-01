@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   KaylaKare Transportation Estimate
+  </title>
+<style>
+   *{box-sizing:border-box}body{margin:0;background:#eef5fc;color:#183b63;font-family:Arial,Helvetica,sans-serif}.wrap{max-width:820px;margin:28px auto;padding:16px}.brand{background:#fff;border-radius:18px 18px 0 0;text-align:center;padding:18px 24px 23px;border-bottom:4px solid #4aa8ee}.brand img{display:block;width:min(100%,410px);height:auto;margin:0 auto}.brand h1{font-size:23px;color:#246bb4;margin:5px 0 3px}.brand p{color:#5e7897;margin:0;font-size:14px}.content{background:white;padding:30px;border-radius:0 0 18px 18px;box-shadow:0 12px 35px #1b5e9a18}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}h2{font-size:19px;margin:20px 0 16px;color:#1e6bb3}label{display:block;font-size:14px;font-weight:700;margin-bottom:7px;color:#244d77}input,select{width:100%;padding:13px;border:1px solid #b9d0e5;border-radius:9px;font-size:16px;background:#fff;color:#183b63}input:focus,select:focus{outline:2px solid #5caef0;outline-offset:1px}.note{background:#edf7ff;border-left:4px solid #4aa8ee;padding:14px 16px;border-radius:5px;line-height:1.5;margin:20px 0}.fees{background:#f4f9ff;border:1px solid #d8eafb;border-radius:12px;padding:18px;margin:22px 0}.fees h2{margin:0 0 8px}.feeHint{font-size:13px;color:#5e7897;margin:0 0 12px}.feeItem{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #e1ecf7}.feeItem:last-child{border-bottom:0}.feeItem input{width:20px;height:20px;flex:0 0 20px;accent-color:#298ce1;margin:2px 0}.feeItem label{font-weight:400;margin:0;line-height:1.5}.feeItem strong{display:block;color:#1f6eb5}button,.bookBtn{display:inline-block;background:linear-gradient(135deg,#2478c9,#49aaf0);color:#fff;border:0;padding:14px 20px;border-radius:9px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}button:hover,.bookBtn:hover{filter:brightness(.93)}.bookBtn{margin-left:10px}#error{color:#b42318;font-weight:700}#result{border:2px solid #80bdf0;border-radius:12px;padding:22px;margin-top:25px;background:#fff}#result h2{margin-top:0}#summary{line-height:1.7;color:#466b8e;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}td{padding:13px 7px;border-bottom:1px solid #dfebf6}td:last-child{text-align:right;white-space:nowrap}.total{font-size:20px;font-weight:700;background:#e6f4ff;color:#155a9a}.fine{font-size:13px;line-height:1.6;color:#58728d}.hide{display:none!important}@media(max-width:580px){.wrap{margin:0;padding:8px}.content{padding:18px}.grid{grid-template-columns:1fr}.bookBtn{margin:10px 0 0}.printBtn button,.bookBtn{width:100%}.brand img{max-width:310px}}@media print{body{background:#fff}.wrap{max-width:none;margin:0;padding:0}.brand{padding:4px;border-bottom:2px solid #4aa8ee}.brand img{max-width:260px}.brand h1{font-size:17px}.content{padding:8px;box-shadow:none}.formArea,.printBtn{display:none!important}#result{display:block!important;margin-top:10px;padding:12px;border:1px solid #80bdf0}@page{size:letter;margin:.55in}}
+
+.text-logo{font-size:clamp(26px,5vw,40px);font-weight:800;color:#1873ba;letter-spacing:-1px;margin:0 auto 8px;text-align:center;}
+  
+.text-logo{font-size:32px;font-weight:800;color:#1873ba} @media print{#kk_ready{display:none}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand">
+<div class="text-logo">
+     KaylaKare Transportation
+    </div>
+<h1>
+     Transportation Quote Calculator
+    </h1>
+<p>
+     Personalized transportation cost estimate
+    </p>
+</header>
+<div class="content">
+<div class="formArea">
+<h2>
+      Passenger &amp; Trip Details
+     </h2>
+<div class="grid">
+<div>
+<label for="first">
+        First name
+       </label>
+<input autocomplete="given-name" id="first"/>
+</div>
+<div>
+<label for="last">
+        Last name
+       </label>
+<input autocomplete="family-name" id="last"/>
+</div>
+<div>
+<label for="service">
+        Transportation type
+       </label>
+<select id="service">
+<option value="65">
+         Wheelchair — $65 base
+        </option>
+<option value="45">
+         Ambulatory — $45 base
+        </option>
+</select>
+</div>
+<div>
+<label for="trip">
+        Trip type
+       </label>
+<select id="trip">
+<option value="1">
+         One-way
+        </option>
+<option value="2">
+         Round-trip
+        </option>
+</select>
+</div>
+<div>
+<label for="date">
+        Service date (required)
+       </label>
+<input id="date" type="date"/>
+</div>
+<div>
+<label for="time">
+        Pickup time (required)
+       </label>
+<input id="time" type="time"/>
+</div>
+<div>
+<label for="miles">
+        Estimated one-way miles
+       </label>
+<input id="miles" inputmode="decimal" min="0" placeholder="Example: 10" step="any" type="number"/>
+</div>
+</div>
+<div class="note">
+      Enter your estimated
+      <b>
+       one-way
+      </b>
+      mileage. Round-trip estimates double the transportation base fee, mileage and all applicable surcharges. No address or map is needed.
+     </div>
+<div class="fees">
+<h2>
+       Additional Charges
+      </h2>
+<p class="feeHint">
+       Regular hours: Monday–Friday, 7 AM–6 PM. The $40 after-hours fee applies only on weekdays. Weekend service has an $85 fee instead, with no additional after-hours fee. Bookings within 24 hours add $50 automatically. All listed rates are per direction and double for round trips.
+      </p>
+<div aria-live="polite" class="note hide" id="afterHoursNotice" role="status">
+<strong>
+        After-hours pickup: +$40.00
+       </strong>
+<br/>
+       Weekday pickup is before 7:00 AM or at/after 6:00 PM. This fee does not apply on weekends.
+      </div>
+<div aria-live="polite" class="note hide" id="weekendNotice" role="status">
+<strong>
+        Weekend service: +$85.00
+       </strong>
+<br/>
+       Saturday or Sunday service automatically includes the weekend fee, without an additional after-hours fee.
+      </div>
+<div aria-live="polite" class="note hide" id="sameDayNotice" role="status">
+<strong>
+        Booking within 24 hours: +$50.00
+       </strong>
+<br/>
+       The pickup is less than 24 hours away. This fee is added automatically.
+      </div>
+</div>
+<button id="kk_calculateQuote" type="button">
+      Calculate Estimated Cost
+     </button>
+<p id="error" role="alert">
+</p><p id="kk_ready">Calculator not initialized. If this message remains, the website may be blocking JavaScript.</p>
+</div>
+<div class="hide" id="result">
+<h2>
+      Transportation Estimate
+     </h2>
+<p id="summary">
+</p>
+<table>
+<tbody>
+<tr>
+<td id="baseLabel">
+         Base rate
+        </td>
+<td id="baseCost">
+</td>
+</tr>
+<tr>
+<td id="mileageLabel">
+         Mileage
+        </td>
+<td id="mileageCost">
+</td>
+</tr>
+<tr class="hide" id="afterHoursRow">
+<td>
+         After-hours fee
+        </td>
+<td>
+         $40.00
+        </td>
+</tr>
+<tr class="hide" id="weekendRow">
+<td>
+         Weekend fee
+        </td>
+<td>
+         $85.00
+        </td>
+</tr>
+<tr class="hide" id="sameDayRow">
+<td>
+         Booking within 24 hours fee
+        </td>
+<td>
+         $50.00
+        </td>
+</tr>
+<tr class="total">
+<td>
+         Estimated Cost
+        </td>
+<td id="total">
+</td>
+</tr>
+</tbody>
+</table>
+<p class="fine">
+<b>
+       Estimate only:
+      </b>
+      This cost is based on the guest's estimated route mileage. Round-trip estimates double the transportation base fee, one-way mileage and all applicable surcharges. Actual mileage, charges, availability, and scheduling are subject to confirmation by KaylaKare Transportation. This is not a confirmed reservation.
+     </p>
+</div>
+<div class="printBtn hide" id="printArea" style="margin-top:16px">
+<button id="kk_downloadEstimate" type="button">Download PDF</button>
+<button id="kk_copy" type="button">Copy Estimate</button><p id="pdfStatus" role="status"></p><textarea class="hide" id="kk_text" readonly="True" rows="10" style="width:100%;margin-top:12px"></textarea>
+<a class="hide" download="KaylaKare_Estimate.pdf" id="pdfFallback" rel="noopener" target="_blank">Open or save PDF</a>
+<a class="bookBtn" href="https://kaylakaretransportation.com/book-a-ride" rel="noopener noreferrer" target="_blank">
+      Book-A-Ride
+     </a>
+</div>
+</div>
+</div>
+<script>
+   const MILE_RATE = 3, AFTER_HOURS_FEE = 40, WEEKEND_FEE = 85, SHORT_NOTICE_FEE = 50;
+const el = id => document.getElementById(id);
+const money = value => value.toLocaleString('en-US', {style:'currency',currency:'USD'});
+function pickupDateTime() {
+  const date = el('date').value, time = el('time').value;
+  if (!date || !time) return null;
+  const result = new Date(date + 'T' + time + ':00');
+  return Number.isNaN(result.getTime()) ? null : result;
+}
+function isAfterHours(date, time) {
+  if (!date || !time || isWeekend(date)) return false;
+  const [h,m] = time.split(':').map(Number);
+  return h*60+m < 420 || h*60+m >= 1080;
+}
+function isWeekend(date) {
+  if (!date) return false;
+  const day = new Date(date + 'T12:00:00').getDay();
+  return day === 0 || day === 6;
+}
+function isWithin24Hours() {
+  const pickup = pickupDateTime();
+  const difference = pickup ? pickup.getTime() - Date.now() : NaN;
+  return difference >= 0 && difference < 24*60*60*1000;
+}
+function updateNotices() {
+  const multiplier = Number(el('trip').value);
+  for (const [id, label, rate] of [
+    ['afterHoursNotice', 'After-hours pickup', AFTER_HOURS_FEE],
+    ['weekendNotice', 'Weekend service', WEEKEND_FEE],
+    ['sameDayNotice', 'Booking within 24 hours', SHORT_NOTICE_FEE]
+  ]) {
+    el(id).querySelector('strong').textContent = label + ': +' + money(rate * multiplier);
+  }
+  el('afterHoursNotice').classList.toggle('hide', !isAfterHours(el('date').value, el('time').value));
+  el('weekendNotice').classList.toggle('hide', !isWeekend(el('date').value));
+  el('sameDayNotice').classList.toggle('hide', !isWithin24Hours());
+}
+function calculateQuote() {
+  el('error').textContent = '';
+  const milesText = el('miles').value;
+  const miles = Number(milesText);
+  if (milesText.trim() === '' || !Number.isFinite(miles) || miles <= 0) {
+    el('error').textContent = 'Please enter estimated one-way miles greater than zero.';
+    return;
+  }
+  if (!el('date').value || !el('time').value) {
+    el('error').textContent = 'Please select a service date and pickup time.';
+    return;
+  }
+  const pickup = pickupDateTime();
+  if (!pickup || pickup.getTime() < Date.now()) {
+    el('error').textContent = 'Please select a future pickup date and time.';
+    return;
+  }
+  const base = Number(el('service').value);
+  const multiplier = Number(el('trip').value);
+  const baseCharge = base * multiplier;
+  const service = base === 65 ? 'Wheelchair' : 'Ambulatory';
+  const trip = multiplier === 2 ? 'Round-trip' : 'One-way';
+  const totalMiles = miles * multiplier;
+  const mileageCost = totalMiles * MILE_RATE;
+  const afterHours = isAfterHours(el('date').value, el('time').value);
+  const weekend = isWeekend(el('date').value);
+  const within24 = isWithin24Hours();
+  const name = [el('first').value.trim(), el('last').value.trim()].filter(Boolean).join(' ');
+  el('summary').textContent = [name,service,trip,el('date').value,el('time').value].filter(Boolean).join(' | ');
+  el('baseLabel').textContent = service + ' base fee (' + multiplier + ' × ' + money(base) + ')';
+  el('baseCost').textContent = money(baseCharge);
+  el('mileageLabel').textContent = 'Estimated mileage (' + Number(totalMiles.toFixed(2)) + ' miles × $3.00)';
+  el('mileageCost').textContent = money(mileageCost);
+  el('afterHoursRow').classList.toggle('hide', !afterHours);
+  el('weekendRow').classList.toggle('hide', !weekend);
+  el('sameDayRow').classList.toggle('hide', !within24);
+  for (const [id, label, rate] of [
+    ['afterHoursRow', 'After-hours fee', AFTER_HOURS_FEE],
+    ['weekendRow', 'Weekend fee', WEEKEND_FEE],
+    ['sameDayRow', 'Booking within 24 hours fee', SHORT_NOTICE_FEE]
+  ]) {
+    el(id).cells[0].textContent = label + ' (' + multiplier + ' × ' + money(rate) + ')';
+    el(id).cells[1].textContent = money(rate * multiplier);
+  }
+  el('total').textContent = money(baseCharge + mileageCost + multiplier * ((afterHours?AFTER_HOURS_FEE:0) + (weekend?WEEKEND_FEE:0) + (within24?SHORT_NOTICE_FEE:0)));
+  el('result').classList.remove('hide');
+  el('printArea').classList.remove('hide');
+  updateNotices();
+}
+document.querySelectorAll('input,select').forEach(input => {
+  for (const event of ['input','change']) input.addEventListener(event, () => {
+    el('result').classList.add('hide');
+    el('printArea').classList.add('hide');
+    el('error').textContent = '';
+    updateNotices();
+  });
+});
+updateNotices();
+
+// Generate a real PDF locally, without external libraries or a print dialog.
+let pdfUrl = null;
+function estimatePDF() {
+  const clean = s => String(s).replace(/×/g,'x').replace(/[–—]/g,'-').normalize('NFKD').replace(/[^\x20-\x7E]/g,'?').replace(/([\\()])/g,'\\$1');
+  const commands = [];
+  function text(s,x,y,size=12,bold=false) {
+    commands.push(`BT /${bold?'F2':'F1'} ${size} Tf 0.10 0.23 0.39 rg 1 0 0 1 ${x} ${y} Tm (${clean(s)}) Tj ET`);
+  }
+  function wrap(s,n) { const lines=[]; let line=''; for(const word of s.split(/\s+/)){ if(line && (line+' '+word).length>n){lines.push(line);line='';} line+=(line?' ':'')+word; while(line.length>n){lines.push(line.slice(0,n));line=line.slice(n);} } if(line)lines.push(line);return lines; }
+  text('KaylaKare Transportation',48,738,24,true);
+  text('Transportation Cost Estimate',48,706,16,true);
+  let y=674;
+  for(const line of wrap(el('summary').textContent,75).slice(0,8)){text(line,48,y);y-=17;}
+  y-=20;
+  for(const row of el('result').querySelectorAll('tr')) {
+    if(row.classList.contains('hide')) continue;
+    const cells=row.querySelectorAll('td');
+    const total=row.classList.contains('total');
+    if(total) commands.push(`0.90 0.95 1 rg 42 ${y-9} 528 29 re f`);
+    text(cells[0].textContent.trim(),48,y,total?14:12,total);
+    text(cells[1].textContent.trim(),450,y,total?14:12,total);
+    y-=34;
+  }
+  y-=15;
+  for(const line of wrap(el('result').querySelector('.fine').textContent.trim(),90)){text(line,48,y,10);y-=14;}
+  const stream=commands.join('\n')+'\n';
+  const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>',`<< /Length ${stream.length} >>\nstream\n${stream}endstream`];
+  let pdf='%PDF-1.4\n'; const offsets=[0];
+  objects.forEach((obj,i)=>{offsets.push(pdf.length);pdf+=`${i+1} 0 obj\n${obj}\nendobj\n`;});
+  const xref=pdf.length;
+  pdf+=`xref\n0 ${offsets.length}\n0000000000 65535 f \n`+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return pdf;
+}
+function downloadEstimate() {
+  if(el('result').classList.contains('hide')) return;
+  if(pdfUrl) URL.revokeObjectURL(pdfUrl);
+  pdfUrl=URL.createObjectURL(new Blob([estimatePDF()],{type:'application/pdf'}));
+  const link=el('pdfFallback'); link.href=pdfUrl; link.classList.remove('hide');
+  el('pdfStatus').textContent='If the download does not start, use Open or save PDF. On iPhone, use Share > Save to Files.';
+  const a=document.createElement('a'); a.href=pdfUrl; a.download='KaylaKare_Estimate.pdf'; document.body.appendChild(a); a.click(); a.remove();
+}
+
+
+  
+ el("kk_calculateQuote").addEventListener("click", calculateQuote);
+
+ el("kk_downloadEstimate").addEventListener("click", downloadEstimate);
+
+el('kk_copy').addEventListener('click', function(){const t=el('kk_text');t.value='KaylaKare Transportation\n'+el('summary').textContent+'\n'+Array.from(el('result').querySelectorAll('tr:not(.hide)')).map(r=>Array.from(r.cells).map(c=>c.textContent.trim()).join(': ')).join('\n')+'\n'+el('result').querySelector('.fine').textContent.trim();t.classList.remove('hide');t.focus();t.select();el('pdfStatus').textContent='Select and copy the estimate, then paste into Notes or email.';});
+el('kk_ready').textContent='Calculator ready';</script>
+</body>
+</html>
